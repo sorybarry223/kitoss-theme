@@ -12,6 +12,18 @@ source "$ZSH/themes/agnoster.zsh-theme"
 # Segments, left to right. Segments missing from the installed agnoster are skipped.
 (( $+KITOSS_SEGMENTS )) || KITOSS_SEGMENTS=(virtualenv aws terraform context dir git bzr hg)
 
+# Git segment color: red = uncommitted changes, yellow = commits not pushed
+# (or no upstream), green = in sync with upstream.
+functions[_kitoss_agnoster_prompt_git]=$functions[prompt_git]
+prompt_git() {
+  local AGNOSTER_GIT_DIRTY_BG=red AGNOSTER_GIT_CLEAN_BG=green
+  if ! command git rev-parse -q --verify '@{upstream}' &>/dev/null \
+     || [[ -n $(command git rev-list -1 '@{upstream}..HEAD' 2>/dev/null) ]]; then
+    AGNOSTER_GIT_CLEAN_BG=yellow
+  fi
+  _kitoss_agnoster_prompt_git
+}
+
 build_prompt() {
   RETVAL=$?
   local segment
