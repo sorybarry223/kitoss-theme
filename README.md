@@ -45,7 +45,7 @@ An oh-my-zsh theme based on [agnoster](https://github.com/ohmyzsh/ohmyzsh/blob/m
 
    - **Terminal.app**: Terminal → Settings… → Profiles → Text → Font → Change…
    - **iTerm2**: iTerm2 → Settings… → Profiles → Text → Font
-   - **VS Code / Cursor**: set `"terminal.integrated.fontFamily": "MesloLGS Nerd Font"` in your settings
+   - **VS Code**: set `"terminal.integrated.fontFamily": "MesloLGS Nerd Font"` in your settings
 
    To check, run `echo "\ue0b0 \ue0a0"`: you should see an arrow and a branch icon, not boxes.
 
