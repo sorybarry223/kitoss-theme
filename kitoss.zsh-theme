@@ -14,20 +14,23 @@ source "$ZSH/themes/agnoster.zsh-theme"
 
 # Git segment color: red = uncommitted changes, yellow = commits not pushed
 # (or no upstream), green = in sync with upstream.
-functions[_kitoss_agnoster_prompt_git]=$functions[prompt_git]
-prompt_git() {
-  local AGNOSTER_GIT_DIRTY_BG=red AGNOSTER_GIT_CLEAN_BG=green
+# Colors are set here instead of wrapping prompt_git: copying that function
+# corrupts its multibyte characters (the staged marker ✚ becomes garbage).
+AGNOSTER_GIT_DIRTY_BG=red
+
+kitoss_git_color() {
+  AGNOSTER_GIT_CLEAN_BG=green
   if ! command git rev-parse -q --verify '@{upstream}' &>/dev/null \
      || [[ -n $(command git rev-list -1 '@{upstream}..HEAD' 2>/dev/null) ]]; then
     AGNOSTER_GIT_CLEAN_BG=yellow
   fi
-  _kitoss_agnoster_prompt_git
 }
 
 build_prompt() {
   RETVAL=$?
   local segment
   for segment in $KITOSS_SEGMENTS; do
+    [[ $segment == git ]] && kitoss_git_color
     (( $+functions[prompt_$segment] )) && prompt_$segment
   done
   prompt_end
